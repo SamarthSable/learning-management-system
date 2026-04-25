@@ -4,7 +4,7 @@ const courseSchema = new Schema(
   {
     title: { type: String, required: true },
     description: { type: String, required: true },
-    intructor: { type: Schema.Types.ObjectId, ref: "User", required: true },
+    instructor: { type: Schema.Types.ObjectId, ref: "User", required: true },
     lectures: [
       {
         type: Schema.Types.ObjectId,
@@ -12,12 +12,7 @@ const courseSchema = new Schema(
       },
     ],
     thumbnail: String,
-    studentsEnrolled: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: "User",
-      },
-    ],
+    totalStudents: Number,
   },
   { timestamps: true },
 );

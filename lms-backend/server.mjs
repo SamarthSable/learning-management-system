@@ -3,6 +3,7 @@ import { connect, disconnect } from "./config/db.mjs";
 import chalk from "chalk";
 import cors from "cors";
 import userRouter from "./routes/user-router.mjs";
+import courseRouter from "./routes/course-router.mjs";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -10,6 +11,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/user", userRouter);
+app.use("/api/course", courseRouter);
 
 const server = app.listen(process.env.PORT, async () => {
   console.log(
@@ -18,6 +20,9 @@ const server = app.listen(process.env.PORT, async () => {
   await connect(process.env.CONNECTION_STRING);
 });
 
+app.get("/test-server", (req, res) => {
+  res.send("MY SERVER IS RUNNING ✅");
+});
 process.on("SIGINT", async () => {
   console.log(
     chalk.yellowBright("Received SIGINT. Shutting down gracefully..."),
